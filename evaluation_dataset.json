@@ -1,0 +1,58 @@
+[
+    {
+        "id": 1,
+        "question": "How much does early termination cost?",
+        "expected_answer": "£500",
+        "expected_source": "termination_policy.txt",
+        "answerable": true
+    },
+    {
+        "id": 2,
+        "question": "How much notice must I provide before terminating my lease?",
+        "expected_answer": "At least 30 days' written notice",
+        "expected_source": "termination_policy.txt",
+        "answerable": true
+    },
+    {
+        "id": 3,
+        "question": "What is the annual mileage allowance?",
+        "expected_answer": "10,000 miles",
+        "expected_source": "mileage_policy.txt",
+        "answerable": true
+    },
+    {
+        "id": 4,
+        "question": "What is the excess mileage charge?",
+        "expected_answer": "£0.15 per mile",
+        "expected_source": "mileage_policy.txt",
+        "answerable": true
+    },
+    {
+        "id": 5,
+        "question": "What type of insurance is required?",
+        "expected_answer": "Fully comprehensive insurance",
+        "expected_source": "insurance_policy.txt",
+        "answerable": true
+    },
+    {
+        "id": 6,
+        "question": "When must an accident be reported?",
+        "expected_answer": "Within 48 hours",
+        "expected_source": "insurance_policy.txt",
+        "answerable": true
+    },
+    {
+        "id": 7,
+        "question": "What is the minimum age required to lease a vehicle?",
+        "expected_answer": "Not specified",
+        "expected_source": null,
+        "answerable": false
+    },
+    {
+        "id": 8,
+        "question": "Are insurance premiums included in the monthly leasing payment?",
+        "expected_answer": "No",
+        "expected_source": "insurance_policy.txt",
+        "answerable": true
+    }
+]

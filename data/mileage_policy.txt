@@ -1,0 +1,11 @@
+# Vehicle Leasing — Mileage Policy
+
+All standard vehicle leasing agreements include an annual mileage allowance of 10,000 miles.
+
+Customers exceeding their agreed mileage allowance will incur an additional charge of £0.15 per mile.
+
+Unused mileage cannot be transferred to another leasing agreement.
+
+Customers may request an increased mileage allowance during their lease, subject to approval and an adjustment to their monthly payment.
+
+The vehicle's total mileage will be recorded when it is returned at the end of the leasing agreement.
