@@ -1,3 +1,9 @@
+# Reloads the previously stored vector index.
+# Converts a user question into an embedding and compares
+# it against the stored document embeddings.
+# Retrieves the three most similar nodes and their scores.
+# Demonstrates semantic retrieval without using an LLM.
+
 from llama_index.core import StorageContext, load_index_from_storage
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 
@@ -22,7 +28,7 @@ retriever = index.as_retriever(
 )
 
 # Retrieve relevant nodes
-query = "What is the minimum age required to lease a vehicle?"
+query = "How much does early termination cost and how much notice must I provide?"
 
 results = retriever.retrieve(query)
 

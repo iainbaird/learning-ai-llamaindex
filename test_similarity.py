@@ -1,3 +1,8 @@
+# Tests semantic similarity between three sample sentences.
+# Converts each sentence into an embedding and calculates
+# cosine similarity to compare their semantic meaning.
+# Demonstrates the principle behind vector-based retrieval.
+
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 
 embed_model = HuggingFaceEmbedding(

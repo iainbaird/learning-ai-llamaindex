@@ -1,3 +1,8 @@
+# Loads documents and splits them into smaller nodes.
+# Generates embeddings for each node and builds a vector index.
+# Saves the vectors, text chunks and index information to disk
+# so they can be reused without repeating the indexing process.
+
 from llama_index.core import SimpleDirectoryReader, VectorStoreIndex
 from llama_index.core.node_parser import SentenceSplitter
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding

@@ -370,14 +370,174 @@ Examples involving OpenAI may incur API usage charges.
 
 \- \[x] Natural language response synthesis
 
-\- \[ ] QueryEngineTool
+\- \[x] QueryEngineTool
 
-\- \[ ] ToolSpec
+\- \[x] ToolSpec
 
 \- \[ ] Agent implementation
 
 \- \[ ] Agent workflows
 
+## Extended Tool Integration
+
+### QueryEngineTool
+
+Implemented in `test_query_engine_tool.py`.
+
+The existing RAG query engine is exposed as a tool, allowing an
+LLM or agent to retrieve vehicle leasing policy information.
+
+The implementation reloads the persisted vector index without
+regenerating document embeddings.
+
+### ToolSpec
+
+Implemented in `test_tool_spec.py`.
+
+Related vehicle leasing functions are grouped using BaseToolSpec:
+
+- Excess mileage charge calculation.
+- Total lease payment calculation.
+
+The experiment demonstrates tool registration, metadata generation,
+parameter schemas, direct execution and LLM-driven tool selection.
+
+An additional LLM call generates a natural language response.
+Currency information is explicitly provided to avoid incorrect
+currency assumptions during response synthesis.
+
+## Agent Implementation
+
+### FunctionAgent
+
+Implemented in `test_function_agent.py`.
+
+FunctionAgent uses the LLM's native function-calling capabilities
+to select tools, execute requests and generate a final response.
+
+Two scenarios were successfully tested:
+
+| Scenario | Expected | Actual |
+|---|---:|---:|
+| Excess mileage charge | £187.50 | £187.50 |
+| Combined lease and mileage cost | £9,187.50 | £9,187.50 |
+
+Unlike the earlier predict_and_call implementation, FunctionAgent
+manages subsequent LLM interactions automatically.
+
+### FunctionAgent with RAG
+
+Implemented in `test_function_agent_rag.py`.
+
+This experiment combines a QueryEngineTool with a calculation tool
+to demonstrate sequential, dependent tool calling.
+
+Customer question:
+
+> I drove 11250 miles during the first year of my standard lease.
+> How much will I be charged for excess mileage?
+
+Observed execution flow:
+
+1. FunctionAgent provides the question, system prompt and tool
+   definitions to the LLM.
+2. LLM requests the vehicle leasing policy tool.
+3. FunctionAgent executes the policy tool.
+4. QueryEngine retrieves relevant text chunks.
+5. QueryEngine's LLM establishes the annual mileage allowance
+   of 10,000 miles.
+6. FunctionAgent returns the policy result to the agent's LLM.
+7. LLM determines the excess mileage of 1,250 miles and requests
+   the calculation tool.
+8. FunctionAgent executes the calculation tool and returns 187.5.
+9. LLM generates the final customer response of £187.50.
+
+The order of tool execution is determined dynamically rather than
+being explicitly programmed.
+
+### ReActAgent
+
+Implemented in `test_react_agent.py`.
+
+ReAct (Reasoning and Acting) uses a text-based
+Thought-Action-Observation cycle to coordinate tool execution.
+
+The same RAG system, calculation tool, LLM and customer question
+were used to compare behaviour against FunctionAgent.
+
+The agent successfully retrieved the mileage allowance,
+determined the excess mileage and calculated the charge.
+
+Final response: £187.50.
+
+AgentStream events were used to observe the generated Thought,
+Action and Action Input text during execution.
+
+These statements provide visibility into the generated execution
+pattern but are not necessarily a reliable representation of
+the model's internal reasoning.
+
+## Agent Comparison
+
+| Feature | FunctionAgent | ReActAgent |
+|---|---|---|
+| Tool selection | Native function calling | Structured text generation |
+| Tool request interpretation | Structured function calls | Text parsing |
+| Iterative execution | Supported | Supported |
+| Dependent tool calls | Supported | Supported |
+| RAG integration | Supported | Supported |
+| Observed final charge | £187.50 | £187.50 |
+
+Both agents act as an orchestration layer between the LLM
+and the available tools.
+
+The LLM makes the decisions, the agent coordinates execution,
+and the tools perform the work.
+
+## Execution Monitoring
+
+The agent implementations use workflow events to observe
+tool selection and execution:
+
+- ToolCall: selected tool and supplied arguments.
+- ToolCallResult: returned tool result.
+- AgentStream: incremental LLM-generated text.
+
+Numbered execution flows are included within the agent scripts
+to document the interaction between the LLM, agent and tools.
+
+## Security Observations and Limitations
+
+- Tool schemas do not replace runtime input validation.
+- System prompts guide behaviour but do not enforce security.
+- Agent orchestration provides an opportunity to enforce
+  authorisation and validate tool requests.
+- ReAct introduces additional text-parsing considerations.
+- Retrieved RAG content should be treated as untrusted data.
+- The LLM currently performs the excess mileage subtraction.
+- The excess mileage rate remains hardcoded within the tool.
+- Lease calculations do not include additional contractual charges.
+- Successful individual experiments do not establish general
+  agent reliability or security.
+
+These implementations are educational prototypes rather than
+production-ready vehicle leasing systems.
+
+## Additional Concepts Reviewed
+
+The following LlamaIndex capabilities were reviewed conceptually
+but have not yet been implemented:
+
+- Model Context Protocol (MCP).
+- OnDemandLoaderTool.
+- LoadAndSearchToolSpec.
+
+## Next Steps
+
+- Explore advanced agent implementations.
+- Investigate agent context and state management.
+- Explore LlamaIndex workflows.
+- Undertake the dedicated Hugging Face MCP course.
 
 
 \## Acknowledgements

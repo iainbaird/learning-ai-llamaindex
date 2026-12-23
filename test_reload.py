@@ -1,3 +1,8 @@
+# Tests reloading a previously saved vector index from storage.
+# Uses the same embedding model to ensure compatibility
+# between future query vectors and stored document vectors.
+# Avoids repeating document loading, chunking and embedding.
+
 from llama_index.core import StorageContext, load_index_from_storage
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 

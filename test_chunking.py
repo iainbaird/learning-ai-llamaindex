@@ -1,3 +1,7 @@
+# Loads documents and splits them into smaller text chunks (nodes).
+# Uses a chunk size of 64 tokens and an overlap of 10 tokens.
+# Prepares the text for embedding and semantic retrieval.
+
 from llama_index.core import SimpleDirectoryReader
 from llama_index.core.node_parser import SentenceSplitter
 

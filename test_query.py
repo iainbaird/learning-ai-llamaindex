@@ -1,3 +1,10 @@
+# Reloads the previously stored vector index.
+# Creates a query engine combining semantic retrieval and an LLM.
+# Filters retrieved nodes using a similarity threshold.
+# Passes the retrieved text and question to the LLM
+# to generate a context-based natural language response.
+# Demonstrates the complete RAG querying process.
+
 import os
 from dotenv import load_dotenv
 from llama_index.core import StorageContext, load_index_from_storage

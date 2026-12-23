@@ -1,3 +1,9 @@
+# Evaluates the RAG pipeline using predefined test questions
+# and expected answers from evaluation_dataset.json.
+# Examines retrieved nodes, similarity scores and LLM responses.
+# Supports assessment of retrieval relevance, answer correctness
+# and handling of questions outside the knowledge base.
+
 import os
 import json
 from dotenv import load_dotenv
