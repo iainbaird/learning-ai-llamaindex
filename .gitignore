@@ -22,3 +22,7 @@ storage/
 # IDE settings
 .vscode/
 .idea/
+
+# Generated workflow visualisations
+lib/
+workflow_*.html

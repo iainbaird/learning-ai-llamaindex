@@ -23,6 +23,11 @@ using a fictional vehicle leasing scenario.
 | FunctionAgent + RAG | Sequential, dependent tool calls |
 | ReActAgent | Thought-Action-Observation execution |
 | Execution Monitoring | Tool calls, arguments, results and streamed events |
+| Agents as Tools | Delegation to specialist agents |
+| AgentWorkflow | Multi-agent coordination and handoffs |
+| Workflow Branching | Conditional event-driven execution |
+| Workflow Loops | Bounded retries and termination |
+| Workflow Visualisation | Automatically generated HTML diagrams |
 
 ## Experimental Results
 
@@ -55,6 +60,7 @@ calculated the correct charge of £187.50 for 1,250 excess miles.
 - Trust boundaries between LLMs and applications.
 - Untrusted RAG content and tool outputs.
 - Limitations of prompt-based security controls.
+- Deterministic validation, restricted handoffs and bounded retries.
 
 These are educational prototypes, not production-ready systems.
 
@@ -90,9 +96,10 @@ from version control. OpenAI API usage may incur charges.
 - [x] RAG implementation and evaluation
 - [x] Tools and function calling
 - [x] FunctionAgent and ReActAgent
-- [ ] Advanced agents
+- [x] Multi-agent delegation and handoffs
+- [x] Event-driven workflows, branching and loops
+- [x] Workflow visualisation
 - [ ] Context and state management
-- [ ] Agent workflows
 - [ ] MCP integration
 
 ## Acknowledgements
